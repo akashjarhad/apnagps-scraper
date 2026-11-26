@@ -1,10 +1,9 @@
 services:
   - type: web
     name: apnagps-scraper
-    env: node
+    env: docker
     plan: free
-    buildCommand: npm install && npx playwright install --with-deps chromium
-    startCommand: node scraper.js
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: MONGODB_URI
         sync: false
