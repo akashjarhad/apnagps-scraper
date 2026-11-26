@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: apnagps-scraper
+    env: node
+    plan: free
+    buildCommand: npm install && npx playwright install chromium
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: BLACKBUCK_PORTAL_URL
+        value: https://blackbuck.com/boss
+      - key: BLACKBUCK_PHONE
+        sync: false
+      - key: BLACKBUCK_PASSWORD
+        sync: false
+      - key: BLACKBUCK_FLEET_OWNER_ID
+        value: "6338679"
