@@ -3,8 +3,8 @@ services:
     name: apnagps-scraper
     env: node
     plan: free
-    buildCommand: npm install && npx playwright install chromium
-    startCommand: npm start
+    buildCommand: npm install && npx playwright install --with-deps chromium
+    startCommand: node scraper.js
     envVars:
       - key: MONGODB_URI
         sync: false
@@ -14,5 +14,9 @@ services:
         sync: false
       - key: BLACKBUCK_PASSWORD
         sync: false
-      - key: BLACKBUCK_FLEET_OWNER_ID
-        value: "6338679"
+      - key: FLEET_OWNER_ID
+        sync: false
+      - key: PORT
+        value: "10000"
+      - key: NODE_ENV
+        value: production
